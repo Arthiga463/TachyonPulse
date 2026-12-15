@@ -1,28 +1,40 @@
 
-import os
+import argparse
+import subprocess
 import sys
-import time
-import threading
-import traceback
 
 
-def get_process_info():
-    """Collect basic information about the current Python process."""
+def attach_to_process(pid):
+    print(f"Attaching TachyonPulse to process PID: {pid}")
 
-    print("===== TACHYONPULSE SAMPLER =====")
-    print("Process ID:", os.getpid())
-    print("Python Version:", sys.version)
-    print("Number of Threads:", threading.active_count())
+    command = [
+        sys.executable,
+        "-m",
+        "profiling.sampling",
+        "attach",
+        str(pid)
+    ]
 
-    print("\n===== THREAD STACK TRACES =====")
+    try:
+        subprocess.run(command, check=False)
+    except KeyboardInterrupt:
+        print("\nTachyonPulse profiling stopped.")
 
-    for thread_id, frame in sys._current_frames().items():
-        print("\nThread ID:", thread_id)
-        print("".join(traceback.format_stack(frame)))
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="TachyonPulse PID Attachment Engine"
+    )
+
+    parser.add_argument(
+        "pid",
+        type=int,
+        help="PID of the running Python process"
+    )
+
+    args = parser.parse_args()
+    attach_to_process(args.pid)
 
 
 if __name__ == "__main__":
-    while True:
-        get_process_info()
-        print("\nNext sample in 5 seconds...\n")
-        time.sleep(5)
+    main()
