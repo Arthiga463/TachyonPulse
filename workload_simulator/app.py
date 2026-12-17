@@ -1,8 +1,18 @@
+from differential_engine.compare import compare_snapshots
 from fastapi import FastAPI, BackgroundTasks, Query
+from sampler_engine.async_tracker import capture_async_tasks
+from blocker_detector.detector import (
+    monitor_event_loop_lag,
+    get_blocking_events
+)
 import asyncio
 import time
 
 app = FastAPI(title="TachyonPulse Workload Simulator")
+
+@app.on_event("startup")
+async def start_blocker_monitor():
+    asyncio.create_task(monitor_event_loop_lag())
 
 # Retain memory to simulate a memory leak.
 memory_storage = []
@@ -60,3 +70,46 @@ def background_job():
 def run_background_task(background_tasks: BackgroundTasks):
     background_tasks.add_task(background_job)
     return {"message": "Background task started"}
+
+
+@app.get("/async-tasks")
+async def async_tasks(include_stack: bool = Query(default=False)):
+    tasks = capture_async_tasks(include_stack=include_stack)
+
+    return {
+        "total_tasks": len(tasks),
+        "tasks": tasks
+    }
+
+
+# Store active test tasks
+test_tasks = set()
+
+
+async def named_test_task():
+    await asyncio.sleep(30)
+
+
+@app.get("/start-test-task")
+async def start_test_task():
+    task = asyncio.create_task(
+        named_test_task(),
+        name="TachyonPulse-Test-Task"
+    )
+
+    test_tasks.add(task)
+    task.add_done_callback(test_tasks.discard)
+
+    return {
+        "message": "Named test task started",
+        "task_name": task.get_name()
+    }
+
+@app.get("/blocking-events")
+async def show_blocking_events():
+    events = get_blocking_events()
+
+    return {
+        "total_events": len(events),
+        "blocking_events": events
+    }
