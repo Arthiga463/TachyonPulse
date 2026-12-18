@@ -1,0 +1,105 @@
+
+import { useEffect, useState } from 'react'
+import './App.css'
+
+function App() {
+  const [tasks, setTasks] = useState([])
+  const [blockingEvents, setBlockingEvents] = useState([])
+  const [comparison, setComparison] = useState({})
+  const [error, setError] = useState('')
+
+  async function loadDashboard() {
+    try {
+      const [taskResponse, blockingResponse, comparisonResponse] =
+        await Promise.all([
+          fetch('http://127.0.0.1:8000/async-tasks'),
+          fetch('http://127.0.0.1:8000/blocking-events'),
+          fetch('http://127.0.0.1:8000/compare-snapshots')
+        ])
+
+      if (!taskResponse.ok || !blockingResponse.ok || !comparisonResponse.ok) {
+        throw new Error('Could not load monitoring data')
+      }
+
+      const taskData = await taskResponse.json()
+      const blockingData = await blockingResponse.json()
+      const comparisonData = await comparisonResponse.json()
+
+      setTasks(taskData.tasks)
+      setBlockingEvents(blockingData.blocking_events)
+      setComparison(comparisonData.comparison)
+      setError('')
+    } catch (err) {
+      setError('Cannot connect to FastAPI. Check whether the backend is running.')
+    }
+  }
+
+  useEffect(() => {
+    loadDashboard()
+  }, [])
+
+  return (
+    <div className="dashboard">
+      <header>
+        <h1>TachyonPulse</h1>
+        <p>Python Performance Monitoring Dashboard</p>
+        <button onClick={loadDashboard}>Refresh Data</button>
+      </header>
+
+      {error && <p className="error">{error}</p>}
+
+      <section className="cards">
+        <div className="card">
+          <h2>Async Tasks</h2>
+          <h3>{tasks.length}</h3>
+          <p>Running asyncio tasks</p>
+        </div>
+
+        <div className="card">
+          <h2>Blocking Events</h2>
+          <h3>{blockingEvents.length}</h3>
+          <p>Detected event-loop delays</p>
+        </div>
+
+        <div className="card">
+          <h2>Performance Analysis</h2>
+          <h3>{Object.keys(comparison).length}</h3>
+          <p>Functions compared</p>
+        </div>
+      </section>
+
+      <section className="panel">
+        <h2>Async Task Details</h2>
+        {tasks.map((task, index) => (
+          <p key={index}>
+            {task.task_name} — {task.coroutine} — {task.status}
+          </p>
+        ))}
+      </section>
+
+      <section className="panel">
+        <h2>Blocking Events</h2>
+        {blockingEvents.length === 0
+          ? <p>No blocking events recorded.</p>
+          : blockingEvents.map((event, index) => (
+              <p key={index}>
+                Delay: {event.delay_ms} ms
+              </p>
+            ))}
+      </section>
+
+      <section className="panel">
+        <h2>Snapshot Comparison</h2>
+        {Object.entries(comparison).map(([name, details]) => (
+          <p key={name}>
+            {name}: {details.status} ({details.difference})
+          </p>
+        ))}
+      </section>
+
+      <footer>TachyonPulse | Performance Monitoring</footer>
+    </div>
+  )
+}
+
+export default App

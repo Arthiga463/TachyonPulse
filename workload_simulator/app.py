@@ -5,10 +5,22 @@ from blocker_detector.detector import (
     monitor_event_loop_lag,
     get_blocking_events
 )
+from fastapi.middleware.cors import CORSMiddleware
 import asyncio
 import time
 
 app = FastAPI(title="TachyonPulse Workload Simulator")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.on_event("startup")
 async def start_blocker_monitor():
@@ -112,4 +124,28 @@ async def show_blocking_events():
     return {
         "total_events": len(events),
         "blocking_events": events
+    }
+
+@app.get("/compare-snapshots")
+async def compare_profiler_snapshots():
+    snapshot_before = {
+        "database_query": 100,
+        "api_request": 200,
+        "data_processing": 150
+    }
+
+    snapshot_after = {
+        "database_query": 180,
+        "api_request": 200,
+        "data_processing": 100
+    }
+
+    comparison = compare_snapshots(
+        snapshot_before,
+        snapshot_after
+    )
+
+    return {
+        "message": "Snapshot comparison completed",
+        "comparison": comparison
     }
