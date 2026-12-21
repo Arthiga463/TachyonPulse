@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import './App.css'
+import FlameGraph from './FlameGraph'
 
 function App() {
   const [tasks, setTasks] = useState([])
@@ -95,6 +96,9 @@ function App() {
             {name}: {details.status} ({details.difference})
           </p>
         ))}
+      </section>
+      <section className="panel">
+        <FlameGraph />
       </section>
 
       <footer>TachyonPulse | Performance Monitoring</footer>
