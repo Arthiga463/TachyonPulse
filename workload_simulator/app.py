@@ -1,3 +1,4 @@
+from sampler_engine.snapshot import capture_profiler_snapshot
 from differential_engine.compare import compare_snapshots
 from fastapi import FastAPI, BackgroundTasks, Query
 from sampler_engine.async_tracker import capture_async_tasks
@@ -149,3 +150,10 @@ async def compare_profiler_snapshots():
         "message": "Snapshot comparison completed",
         "comparison": comparison
     }
+
+
+@app.get("/profiler-snapshot")
+async def profiler_snapshot():
+    snapshot = capture_profiler_snapshot(include_stack=True)
+
+    return snapshot

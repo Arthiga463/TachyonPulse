@@ -7,28 +7,41 @@ function App() {
   const [tasks, setTasks] = useState([])
   const [blockingEvents, setBlockingEvents] = useState([])
   const [comparison, setComparison] = useState({})
+  const [snapshot, setSnapshot] = useState(null)
   const [error, setError] = useState('')
 
   async function loadDashboard() {
     try {
-      const [taskResponse, blockingResponse, comparisonResponse] =
-        await Promise.all([
-          fetch('http://127.0.0.1:8000/async-tasks'),
-          fetch('http://127.0.0.1:8000/blocking-events'),
-          fetch('http://127.0.0.1:8000/compare-snapshots')
-        ])
+      const [
+        taskResponse,
+        blockingResponse,
+        comparisonResponse,
+        snapshotResponse
+      ] = await Promise.all([
+        fetch('http://127.0.0.1:8000/async-tasks'),
+        fetch('http://127.0.0.1:8000/blocking-events'),
+        fetch('http://127.0.0.1:8000/compare-snapshots'),
+        fetch('http://127.0.0.1:8000/profiler-snapshot')
+      ])
 
-      if (!taskResponse.ok || !blockingResponse.ok || !comparisonResponse.ok) {
+      if (
+        !taskResponse.ok ||
+        !blockingResponse.ok ||
+        !comparisonResponse.ok ||
+        !snapshotResponse.ok
+      ) {
         throw new Error('Could not load monitoring data')
       }
 
       const taskData = await taskResponse.json()
       const blockingData = await blockingResponse.json()
       const comparisonData = await comparisonResponse.json()
+      const snapshotData = await snapshotResponse.json()
 
       setTasks(taskData.tasks)
       setBlockingEvents(blockingData.blocking_events)
       setComparison(comparisonData.comparison)
+      setSnapshot(snapshotData)
       setError('')
     } catch (err) {
       setError('Cannot connect to FastAPI. Check whether the backend is running.')
@@ -70,10 +83,33 @@ function App() {
       </section>
 
       <section className="panel">
+        <h2>Combined Profiler Snapshot</h2>
+
+        {snapshot ? (
+          <>
+            <p>Process ID: {snapshot.process_id}</p>
+            <p>Async Task Count: {snapshot.async_task_count}</p>
+            <p>Thread Count: {snapshot.thread_count}</p>
+          </>
+        ) : (
+          <p>Loading profiler snapshot...</p>
+        )}
+      </section>
+
+      <section className="panel">
         <h2>Async Task Details</h2>
         {tasks.map((task, index) => (
           <p key={index}>
             {task.task_name} — {task.coroutine} — {task.status}
+          </p>
+        ))}
+      </section>
+
+      <section className="panel">
+        <h2>Thread Details</h2>
+        {snapshot?.thread_stacks?.map((thread, index) => (
+          <p key={index}>
+            {thread.thread_name} — Thread ID: {thread.thread_id}
           </p>
         ))}
       </section>
@@ -97,6 +133,7 @@ function App() {
           </p>
         ))}
       </section>
+
       <section className="panel">
         <FlameGraph />
       </section>
