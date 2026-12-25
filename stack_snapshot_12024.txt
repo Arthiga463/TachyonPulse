@@ -1,0 +1,6 @@
+Process 12024: "C:\Users\arthi\OneDrive\Desktop\TachyonPulse\.venv\Scripts\python.exe" workload_simulator/pid_test.py
+Python v3.15.3 (C:\Users\arthi\AppData\Local\Programs\Python\Python315\python.exe)
+
+Thread 5224 (idle)
+    calculate (pid_test.py:7)
+    <module> (pid_test.py:11)
