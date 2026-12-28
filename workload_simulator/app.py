@@ -1,3 +1,5 @@
+import json
+import os
 from sampler_engine.snapshot import capture_profiler_snapshot
 from differential_engine.compare import compare_snapshots
 from fastapi import FastAPI, BackgroundTasks, Query
@@ -9,6 +11,7 @@ from blocker_detector.detector import (
 from fastapi.middleware.cors import CORSMiddleware
 import asyncio
 import time
+
 
 app = FastAPI(title="TachyonPulse Workload Simulator")
 
@@ -157,3 +160,21 @@ async def profiler_snapshot():
     snapshot = capture_profiler_snapshot(include_stack=True)
 
     return snapshot
+
+
+@app.get("/profile-results")
+def get_profile_results():
+    file_path = os.path.join(
+        os.path.dirname(os.path.dirname(__file__)),
+        "sampler_engine",
+        "profile_results.json"
+    )
+
+    if not os.path.exists(file_path):
+        return {
+            "error": "Profiling results not found. Run the Python profiler first."
+        }
+
+    with open(file_path, "r", encoding="utf-8") as file:
+        return json.load(file)
+
