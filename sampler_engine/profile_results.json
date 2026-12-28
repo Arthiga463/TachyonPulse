@@ -1,0 +1,31 @@
+{
+    "process_id": 18476,
+    "duration": 10,
+    "total_functions": 3,
+    "functions": [
+        {
+            "function": "<built-in method builtins.sum>",
+            "filename": "~",
+            "line_number": 0,
+            "calls": 108605,
+            "total_time": 9.932833,
+            "cumulative_time": 9.932833
+        },
+        {
+            "function": "<built-in method time.time>",
+            "filename": "~",
+            "line_number": 0,
+            "calls": 108607,
+            "total_time": 0.017016,
+            "cumulative_time": 0.017016
+        },
+        {
+            "function": "<method 'disable' of '_lsprof.Profiler' objects>",
+            "filename": "~",
+            "line_number": 0,
+            "calls": 1,
+            "total_time": 2.9e-05,
+            "cumulative_time": 2.9e-05
+        }
+    ]
+}
