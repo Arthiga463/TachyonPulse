@@ -8,6 +8,7 @@ function App() {
   const [blockingEvents, setBlockingEvents] = useState([])
   const [comparison, setComparison] = useState({})
   const [snapshot, setSnapshot] = useState(null)
+  const [profileResults, setProfileResults] = useState(null)
   const [error, setError] = useState('')
 
   async function loadDashboard() {
@@ -16,19 +17,22 @@ function App() {
         taskResponse,
         blockingResponse,
         comparisonResponse,
-        snapshotResponse
+        snapshotResponse,
+        profileResponse
       ] = await Promise.all([
         fetch('http://127.0.0.1:8000/async-tasks'),
         fetch('http://127.0.0.1:8000/blocking-events'),
         fetch('http://127.0.0.1:8000/compare-snapshots'),
-        fetch('http://127.0.0.1:8000/profiler-snapshot')
+        fetch('http://127.0.0.1:8000/profiler-snapshot'),
+        fetch('http://127.0.0.1:8000/profile-results')
       ])
 
       if (
         !taskResponse.ok ||
         !blockingResponse.ok ||
         !comparisonResponse.ok ||
-        !snapshotResponse.ok
+        !snapshotResponse.ok ||
+        !profileResponse.ok
       ) {
         throw new Error('Could not load monitoring data')
       }
@@ -37,14 +41,16 @@ function App() {
       const blockingData = await blockingResponse.json()
       const comparisonData = await comparisonResponse.json()
       const snapshotData = await snapshotResponse.json()
+      const profileData = await profileResponse.json()
 
       setTasks(taskData.tasks)
       setBlockingEvents(blockingData.blocking_events)
       setComparison(comparisonData.comparison)
       setSnapshot(snapshotData)
+      setProfileResults(profileData)
       setError('')
     } catch (err) {
-      setError('Cannot connect to FastAPI. Check whether the backend is running.')
+      setError('Cannot connect to FastAPI or load profiling results.')
     }
   }
 
@@ -93,6 +99,46 @@ function App() {
           </>
         ) : (
           <p>Loading profiler snapshot...</p>
+        )}
+      </section>
+
+      <section className="panel">
+        <h2>CPU Profiling Results</h2>
+
+        {profileResults ? (
+          <>
+            <p>Profiled Process ID: {profileResults.process_id}</p>
+            <p>Profiling Duration: {profileResults.duration} seconds</p>
+            <p>Total Functions: {profileResults.total_functions}</p>
+
+            <h3>Top CPU Functions</h3>
+
+            <div className="profile-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Function</th>
+                    <th>Calls</th>
+                    <th>Total Time (s)</th>
+                    <th>Cumulative Time (s)</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {profileResults.functions.map((item, index) => (
+                    <tr key={index}>
+                      <td>{item.function}</td>
+                      <td>{item.calls}</td>
+                      <td>{item.total_time}</td>
+                      <td>{item.cumulative_time}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ) : (
+          <p>Loading CPU profiling results...</p>
         )}
       </section>
 
