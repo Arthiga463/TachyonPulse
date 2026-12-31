@@ -110,7 +110,6 @@ function FlameGraph() {
       .text(d => d.function)
 
     chart.selectAll('rect.function-bar')
-      
       .data(functions)
       .join('rect')
       .attr('class', 'function-bar')
