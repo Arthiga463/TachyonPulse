@@ -51,6 +51,8 @@ function FlameGraph() {
 
   useEffect(() => {
     if (!profile || !graphRef.current) return
+    console.log("Profile data:", profile)
+    console.log("SVG element:", graphRef.current)
 
     const functions = profile.functions
       .filter(item => Number(item.cumulative_time) >= 0)
@@ -108,6 +110,7 @@ function FlameGraph() {
       .text(d => d.function)
 
     chart.selectAll('rect.function-bar')
+      
       .data(functions)
       .join('rect')
       .attr('class', 'function-bar')
@@ -163,9 +166,18 @@ function FlameGraph() {
           <svg
             ref={graphRef}
             width="100%"
+            height="400"
             role="img"
             aria-label="CPU function execution time chart"
-          />
+          >
+            <rect
+              x="20"
+              y="30"
+              width="400"
+              height="50"
+              fill="steelblue"
+            />
+          </svg>
         </>
       )}
     </div>
