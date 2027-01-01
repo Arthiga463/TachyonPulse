@@ -51,8 +51,7 @@ function FlameGraph() {
 
   useEffect(() => {
     if (!profile || !graphRef.current) return
-    console.log("Profile data:", profile)
-    console.log("SVG element:", graphRef.current)
+  
 
     const functions = profile.functions
       .filter(item => Number(item.cumulative_time) >= 0)
@@ -161,7 +160,7 @@ function FlameGraph() {
           </p>
 
           <p>Total Functions: {profile.total_functions}</p>
-          <p>Chart drawing area loaded</p>
+        
           <svg
             ref={graphRef}
             width="100%"
