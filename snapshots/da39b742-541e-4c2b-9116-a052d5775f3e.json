@@ -1,0 +1,350 @@
+{
+    "snapshot_id": "da39b742-541e-4c2b-9116-a052d5775f3e",
+    "captured_at": "2027-01-02T22:33:44.655474+05:30",
+    "data": {
+        "process_id": 26536,
+        "async_task_count": 4,
+        "thread_count": 2,
+        "async_tasks": [
+            {
+                "task_name": "Task-3",
+                "status": "pending",
+                "coroutine": "monitor_event_loop_lag",
+                "stack_frame_count": 1,
+                "await_chain": [
+                    {
+                        "coroutine": "monitor_event_loop_lag",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\blocker_detector\\detector.py",
+                        "line": 18
+                    },
+                    {
+                        "coroutine": "sleep",
+                        "file": "C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\tasks.py",
+                        "line": 732
+                    },
+                    {
+                        "coroutine": "FutureIter",
+                        "file": null,
+                        "line": null
+                    }
+                ],
+                "stack": [
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\blocker_detector\\detector.py\", line 18, in monitor_event_loop_lag\n    await asyncio.sleep(interval)\n"
+                ]
+            },
+            {
+                "task_name": "Task-2",
+                "status": "pending",
+                "coroutine": "LifespanOn.main",
+                "stack_frame_count": 1,
+                "await_chain": [
+                    {
+                        "coroutine": "LifespanOn.main",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\lifespan\\on.py",
+                        "line": 86
+                    },
+                    {
+                        "coroutine": "ProxyHeadersMiddleware.__call__",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\middleware\\proxy_headers.py",
+                        "line": 30
+                    },
+                    {
+                        "coroutine": "FastAPI.__call__",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\applications.py",
+                        "line": 1209
+                    },
+                    {
+                        "coroutine": "lifespan",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\telemetry\\_runtime.py",
+                        "line": 252
+                    },
+                    {
+                        "coroutine": "Starlette.__call__",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\applications.py",
+                        "line": 96
+                    },
+                    {
+                        "coroutine": "ServerErrorMiddleware.__call__",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\middleware\\errors.py",
+                        "line": 151
+                    },
+                    {
+                        "coroutine": "ExceptionTelemetryMiddleware.__call__",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\telemetry\\_asgi.py",
+                        "line": 164
+                    },
+                    {
+                        "coroutine": "AppBodyLimitMiddleware.__call__",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\_body_limit.py",
+                        "line": 80
+                    },
+                    {
+                        "coroutine": "CORSMiddleware.__call__",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\middleware\\cors.py",
+                        "line": 79
+                    },
+                    {
+                        "coroutine": "ExceptionMiddleware.__call__",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\middleware\\exceptions.py",
+                        "line": 49
+                    },
+                    {
+                        "coroutine": "AsyncExitStackMiddleware.__call__",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\middleware\\asyncexitstack.py",
+                        "line": 18
+                    },
+                    {
+                        "coroutine": "Router.__call__",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\routing.py",
+                        "line": 683
+                    },
+                    {
+                        "coroutine": "APIRouter.app",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\routing.py",
+                        "line": 2952
+                    },
+                    {
+                        "coroutine": "Router.lifespan",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\routing.py",
+                        "line": 668
+                    },
+                    {
+                        "coroutine": "lifespan.<locals>.wrapped_receive",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\telemetry\\_runtime.py",
+                        "line": 228
+                    },
+                    {
+                        "coroutine": "LifespanOn.receive",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\lifespan\\on.py",
+                        "line": 137
+                    },
+                    {
+                        "coroutine": "Queue.get",
+                        "file": "C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\queues.py",
+                        "line": 186
+                    },
+                    {
+                        "coroutine": "FutureIter",
+                        "file": null,
+                        "line": null
+                    }
+                ],
+                "stack": [
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\lifespan\\on.py\", line 86, in main\n    await app(scope, self.receive, self.send)\n"
+                ]
+            },
+            {
+                "task_name": "Task-43",
+                "status": "pending",
+                "coroutine": "RequestResponseCycle.run_asgi",
+                "stack_frame_count": 14,
+                "await_chain": [
+                    {
+                        "coroutine": "RequestResponseCycle.run_asgi",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\protocols\\http\\h11_impl.py",
+                        "line": 415
+                    }
+                ],
+                "stack": [
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\_subprocess.py\", line 80, in subprocess_started\n    target(sockets=sockets)\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\_subprocess.py\", line 80, in subprocess_started\n    target(sockets=sockets)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py\", line 86, in run\n    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\_subprocess.py\", line 80, in subprocess_started\n    target(sockets=sockets)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py\", line 86, in run\n    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 205, in run\n    return runner.run(main)\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\_subprocess.py\", line 80, in subprocess_started\n    target(sockets=sockets)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py\", line 86, in run\n    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 205, in run\n    return runner.run(main)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\_subprocess.py\", line 80, in subprocess_started\n    target(sockets=sockets)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py\", line 86, in run\n    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 205, in run\n    return runner.run(main)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 717, in run_until_complete\n    self.run_forever()\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\_subprocess.py\", line 80, in subprocess_started\n    target(sockets=sockets)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py\", line 86, in run\n    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 205, in run\n    return runner.run(main)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 717, in run_until_complete\n    self.run_forever()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 688, in run_forever\n    self._run_once()\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\_subprocess.py\", line 80, in subprocess_started\n    target(sockets=sockets)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py\", line 86, in run\n    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 205, in run\n    return runner.run(main)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 717, in run_until_complete\n    self.run_forever()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 688, in run_forever\n    self._run_once()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 2079, in _run_once\n    handle._run()\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\_subprocess.py\", line 80, in subprocess_started\n    target(sockets=sockets)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py\", line 86, in run\n    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 205, in run\n    return runner.run(main)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 717, in run_until_complete\n    self.run_forever()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 688, in run_forever\n    self._run_once()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 2079, in _run_once\n    handle._run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\events.py\", line 94, in _run\n    self._context.run(self._callback, *self._args)\n",
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\_subprocess.py\", line 80, in subprocess_started\n    target(sockets=sockets)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py\", line 86, in run\n    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 205, in run\n    return runner.run(main)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 717, in run_until_complete\n    self.run_forever()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 688, in run_forever\n    self._run_once()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 2079, in _run_once\n    handle._run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\events.py\", line 94, in _run\n    self._context.run(self._callback, *self._args)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\protocols\\http\\h11_impl.py\", line 415, in run_asgi\n    result = await app(  # type: ignore[func-returns-value]\n"
+                ]
+            },
+            {
+                "task_name": "Task-1",
+                "status": "pending",
+                "coroutine": "Server.serve",
+                "stack_frame_count": 1,
+                "await_chain": [
+                    {
+                        "coroutine": "Server.serve",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py",
+                        "line": 90
+                    },
+                    {
+                        "coroutine": "Server._serve",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py",
+                        "line": 107
+                    },
+                    {
+                        "coroutine": "Server.main_loop",
+                        "file": "C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py",
+                        "line": 248
+                    },
+                    {
+                        "coroutine": "sleep",
+                        "file": "C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\tasks.py",
+                        "line": 732
+                    },
+                    {
+                        "coroutine": "FutureIter",
+                        "file": null,
+                        "line": null
+                    }
+                ],
+                "stack": [
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py\", line 90, in serve\n    await self._serve(sockets)\n"
+                ]
+            }
+        ],
+        "thread_stacks": [
+            {
+                "thread_id": 21372,
+                "thread_name": "MainThread",
+                "stack": [
+                    "  File \"<string>\", line 1, in <module>\n    from multiprocessing.spawn import spawn_main; spawn_main(parent_pid=17812, pipe_handle=616)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 122, in spawn_main\n    exitcode = _main(fd, parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\spawn.py\", line 135, in _main\n    return self._bootstrap(parent_sentinel)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 320, in _bootstrap\n    self.run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\multiprocessing\\process.py\", line 108, in run\n    self._target(*self._args, **self._kwargs)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\_subprocess.py\", line 80, in subprocess_started\n    target(sockets=sockets)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\server.py\", line 86, in run\n    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 205, in run\n    return runner.run(main)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\runners.py\", line 128, in run\n    return self._loop.run_until_complete(task)\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 717, in run_until_complete\n    self.run_forever()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 688, in run_forever\n    self._run_once()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\base_events.py\", line 2079, in _run_once\n    handle._run()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\asyncio\\events.py\", line 94, in _run\n    self._context.run(self._callback, *self._args)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\protocols\\http\\h11_impl.py\", line 415, in run_asgi\n    result = await app(  # type: ignore[func-returns-value]\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\uvicorn\\middleware\\proxy_headers.py\", line 63, in __call__\n    return await self.app(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\applications.py\", line 1222, in __call__\n    await super().__call__(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\applications.py\", line 96, in __call__\n    await self.middleware_stack(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\middleware\\errors.py\", line 164, in __call__\n    await self.app(scope, receive, _send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\telemetry\\_asgi.py\", line 164, in __call__\n    await self.app(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\_body_limit.py\", line 80, in __call__\n    await self.app(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\middleware\\cors.py\", line 91, in __call__\n    await self.simple_response(scope, receive, send, request_headers=headers)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\middleware\\cors.py\", line 149, in simple_response\n    await self.app(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\middleware\\exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\middleware\\asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\starlette\\_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\routing.py\", line 165, in app\n    response = await f(request)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\fastapi\\routing.py\", line 388, in run_endpoint_function\n    return await dependant.call(**values)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\workload_simulator\\app.py\", line 171, in create_snapshot\n    snapshot = capture_profiler_snapshot(include_stack=True)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\sampler_engine\\snapshot.py\", line 43, in capture_profiler_snapshot\n    thread_stacks = capture_thread_stacks()\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\sampler_engine\\snapshot.py\", line 21, in capture_thread_stacks\n    traceback.format_stack(frame)\n"
+                ]
+            },
+            {
+                "thread_id": 25956,
+                "thread_name": "AnyIO worker thread",
+                "stack": [
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\threading.py\", line 1181, in _bootstrap\n    self._bootstrap_inner()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\threading.py\", line 1219, in _bootstrap_inner\n    self._context.run(self.run)\n",
+                    "  File \"C:\\Users\\arthi\\OneDrive\\Desktop\\TachyonPulse\\.venv\\Lib\\site-packages\\anyio\\_backends\\_asyncio.py\", line 1113, in run\n    item = self.queue.get()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\queue.py\", line 199, in get\n    self.not_empty.wait()\n",
+                    "  File \"C:\\Users\\arthi\\AppData\\Local\\Programs\\Python\\Python315\\Lib\\threading.py\", line 363, in wait\n    waiter.acquire()\n"
+                ]
+            }
+        ]
+    }
+}

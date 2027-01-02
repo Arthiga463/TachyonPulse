@@ -1,0 +1,9 @@
+{
+    "snapshot_id": "dd7f3fec-d48d-4eff-a308-4e8b4757b1a3",
+    "captured_at": "2027-01-02T22:09:56.507331+05:30",
+    "data": {
+        "process_id": 1234,
+        "async_task_count": 2,
+        "thread_count": 3
+    }
+}
