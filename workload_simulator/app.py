@@ -1,5 +1,10 @@
 import json
 import os
+from differential_engine.snapshot_store import (
+    save_snapshot,
+    list_snapshots,
+    load_snapshot
+)
 from sampler_engine.snapshot import capture_profiler_snapshot
 from differential_engine.compare import compare_snapshots
 from fastapi import FastAPI, BackgroundTasks, Query
@@ -161,6 +166,36 @@ async def profiler_snapshot():
 
     return snapshot
 
+@app.post("/snapshots")
+async def create_snapshot():
+    snapshot = capture_profiler_snapshot(include_stack=True)
+
+    saved_snapshot = save_snapshot(snapshot)
+
+    return {
+        "message": "Profiler snapshot saved successfully",
+        "snapshot": saved_snapshot
+    }
+
+@app.get("/snapshots")
+async def get_snapshots():
+    snapshots = list_snapshots()
+
+    return {
+        "total_snapshots": len(snapshots),
+        "snapshots": snapshots
+    }
+
+@app.get("/snapshots/{snapshot_id}")
+async def get_snapshot(snapshot_id: str):
+    snapshot = load_snapshot(snapshot_id)
+
+    if snapshot is None:
+        return {
+            "error": "Snapshot not found"
+        }
+
+    return snapshot
 
 @app.get("/profile-results")
 def get_profile_results():
